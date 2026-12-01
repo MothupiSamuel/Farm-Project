@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123e2b">
+  <title>Vuna | Your farm, moving forward</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="auth-main">
+      <div class="auth-card">
+        <div class="mobile-brand">
+          <a class="brand" href="index.html">
+           <!-- <span class="brand-mark">V</span>
+            <span><b>Vuna</b><small>GROW TOGETHER</small></span> -->
+          </a>
+        </div>
+
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button class="auth-tab active" type="button" data-auth="login" role="tab" aria-selected="true">Log in</button>
+          <button class="auth-tab" type="button" data-auth="signup" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <div id="loginForm">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h2>Pick up where you left off.</h2>
+          <p class="auth-description">Log in to see how your farm is doing today.</p>
+
+          <form class="form-stack" id="login" novalidate>
+            <label>Email address
+              <input type="email" id="loginEmail" placeholder="name@example.com" required autocomplete="email">
+              <small class="field-error"></small>
+            </label>
+
+            <label>Password
+              <div class="password-wrap">
+                <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password" minlength="8">
+                <button type="button" class="show-password" data-target="loginPassword">Show</button>
+              </div>
+              <small class="field-error"></small>
+            </label>
+
+            <div class="form-between">
+              <label class="remember"><input type="checkbox"> <span>Keep me logged in</span></label>
+              <a href="#" id="forgotLink">Forgot password?</a>
+            </div>
+
+            <button class="primary-button auth-submit" type="submit">Sign in <span>→</span></button>
+          </form>
+
+          <div class="auth-divider"><span>NEW TO VUNA?</span></div>
+          <button class="secondary-auth" type="button" data-auth="signup">Create your free account <span>↗</span></button>
+        </div>
+
+        <div id="signupForm" class="hidden">
+          <p class="eyebrow">LET'S GET GROWING</p>
+          <h2>Set up your farm account.</h2>
+          <p class="auth-description">Start with a few details. You can add more later.</p>
+
+          <form class="form-stack" id="signup" novalidate>
+            <div class="form-two">
+              <label>First name
+                <input type="text" id="firstName" placeholder="Thandi" required autocomplete="given-name">
+                <small class="field-error"></small>
+              </label>
+              <label>Surname
+                <input type="text" id="lastName" placeholder="Mokoena" required autocomplete="family-name">
+                <small class="field-error"></small>
+              </label>
+            </div>
+
+            <label>Farm or business name
+              <input type="text" id="farmName" placeholder="e.g. Mokoena Fresh Farm" required autocomplete="organization">
+              <small class="field-error"></small>
+            </label>
+
+            <label>Email address
+              <input type="email" id="signupEmail" placeholder="name@example.com" required autocomplete="email">
+              <small class="field-error"></small>
+            </label>
+
+            <div class="form-two">
+              <label>Mobile number
+                <div class="phone-input">
+                  <span>+27</span>
+                  <input type="tel" id="phone" placeholder="82 123 4567" inputmode="tel" autocomplete="tel-national" required>
+                </div>
+                <small class="field-error"></small>
+              </label>
+
+              <label>Province
+                <select id="province" required>
+                  <option value="">Choose province</option>
+                  <option>Eastern Cape</option>
+                  <option>Free State</option>
+                  <option>Gauteng</option>
+                  <option>KwaZulu-Natal</option>
+                  <option>Limpopo</option>
+                  <option>Mpumalanga</option>
+                  <option>North West</option>
+                  <option>Northern Cape</option>
+                  <option>Western Cape</option>
+                </select>
+                <small class="field-error"></small>
+              </label>
+            </div>
+
+            <label>Create password
+              <div class="password-wrap">
+                <input type="password" id="signupPassword" placeholder="At least 8 characters" required minlength="8" autocomplete="new-password">
+                <button type="button" class="show-password" data-target="signupPassword">Show</button>
+              </div>
+              <div class="password-strength"><span id="strengthBar"></span></div>
+              <small id="strengthText" class="strength-copy">Use at least 8 characters.</small>
+              <small class="field-error"></small>
+            </label>
+
+            <label class="terms">
+              <input type="checkbox" id="terms" required>
+              <span>I agree to the <a href="#" class="terms-link">Terms of Use</a> and <a href="#" class="terms-link">Privacy Policy</a>.</span>
+            </label>
+
+            <button class="primary-button auth-submit" type="submit">Sign up <span>→</span></button>
+          </form>
+
+          <p class="auth-switch">Already have an account? <button type="button" data-auth="login">Log in</button></p>
+        </div>
+
+        <p class="auth-note"><span class="secure-mark">✓</span> Your farm details are kept private. <a href="#" id="helpLink">Need help?</a></p>
+        <div class="auth-toast" id="authToast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

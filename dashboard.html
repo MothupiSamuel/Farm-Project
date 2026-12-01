@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#104632">
+  <title>FarmHub | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="dashboard.js" defer></script>
+</head>
+<body class="dashboard-page">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="FarmHub home">
+        <span class="brand-mark"><i data-lucide="sprout"></i></span>
+        <span>Farm<span class="brand-gold">Hub</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="dashboard.html"><i data-lucide="house"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="marketplace.html"><i data-lucide="shopping-cart"></i><span>Marketplace</span></a>
+        <a class="nav-link" href="weather.html"><i data-lucide="cloud-sun"></i><span>Weather</span></a>
+        <a class="nav-link" href="ai-advisor.html"><i data-lucide="sprout"></i><span>AI Advisor</span></a>
+        <a class="nav-link" href="community.html"><i data-lucide="users"></i><span>Community</span></a>
+        <a class="nav-link" href="profile.html"><i data-lucide="user-round"></i><span>Profile</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-indicator"><span class="offline-icon"><i data-lucide="wifi-off"></i></span><div><strong id="connectionTitle">Connection status</strong><small id="connectionText">Checking connection…</small></div></div>
+        <div class="field-art" aria-hidden="true"></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+<main class="content">
+        <button class="mobile-menu content-mobile-menu" id="mobileMenu" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">FARM OVERVIEW</p>
+            <h1 id="welcomeHeading">Welcome</h1>
+            <p class="welcome-subtitle">Your farm information and updates in one place.</p>
+          </div>
+          <div class="date-stamp"><i data-lucide="calendar-days"></i><span id="todayDate">—</span></div>
+        </div>
+
+        <section class="news-panel" aria-labelledby="newsHeading" id="newsPanel">
+          <div class="section-loading" role="status">Loading farmer news…</div>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Farm summary">
+          <article class="dashboard-card tasks-card">
+            <div class="card-heading"><span class="round-icon green-icon"><i data-lucide="list-checks"></i></span><h2>Tasks completed</h2><a class="subtle-arrow" href="tasks.html" aria-label="View tasks"><i data-lucide="chevron-right"></i></a></div>
+            <div class="metric"><span id="tasksDone">—</span><span class="metric-slash">/</span><span id="tasksTotal">—</span></div>
+            <p class="metric-caption" id="tasksCaption">Today's task progress</p>
+            <div class="progress-track"><span id="taskProgress" style="width:0%"></span></div>
+            <div class="task-list-heading">Today's tasks</div>
+            <ul class="task-list" id="taskList"><li class="empty-state">Loading tasks…</li></ul>
+          </article>
+
+          <article class="dashboard-card weather-card">
+            <div class="card-heading"><span class="round-icon blue-icon"><i data-lucide="cloud-sun"></i></span><h2>Weather today</h2><a class="subtle-arrow" href="weather.html" aria-label="View weather"><i data-lucide="chevron-right"></i></a></div>
+            <div id="weatherContent" class="weather-content"><div class="empty-state">Loading weather…</div></div>
+          </article>
+
+          <article class="dashboard-card alerts-card">
+            <div class="card-heading"><span class="round-icon green-icon"><i data-lucide="bell-ring"></i></span><h2>Farm alerts</h2><a class="subtle-arrow" href="alerts.html" aria-label="View alerts"><i data-lucide="chevron-right"></i></a></div>
+            <div id="alertsContent"><div class="empty-state">Loading farm alerts…</div></div>
+            <a class="text-link alerts-link" href="alerts.html">View all alerts <i data-lucide="arrow-right"></i></a>
+          </article>
+        </section>
+        <p class="demo-note" id="dashboardStatus" role="status">Connecting to your farm services…</p>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

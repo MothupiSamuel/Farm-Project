@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#104632">
+  <title>FarmHub | Soil Advisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="ai-advisor.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="ai-advisor.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="FarmHub home">
+        <span class="brand-mark"><i data-lucide="sprout"></i></span>
+        <span>Farm<span class="brand-gold">Hub</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="dashboard.html"><i data-lucide="house"></i><span>Dashboard</span></a>
+        <a class="nav-link" href="marketplace.html"><i data-lucide="shopping-cart"></i><span>Marketplace</span></a>
+        <a class="nav-link" href="weather.html"><i data-lucide="cloud-sun"></i><span>Weather</span></a>
+        <a class="nav-link active" href="ai-advisor.html" aria-current="page"><i data-lucide="sprout"></i><span>Soil Advisor</span></a>
+        <a class="nav-link" href="community.html"><i data-lucide="users"></i><span>Community</span></a>
+        <a class="nav-link" href="profile.html"><i data-lucide="user-round"></i><span>Profile</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-indicator"><span class="offline-icon"><i data-lucide="wifi-off"></i></span><div><strong id="connectionTitle">Connection status</strong><small id="connectionText">Checking connection…</small></div></div>
+        <div class="field-art" aria-hidden="true"></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <main class="content">
+        <button class="mobile-menu content-mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i data-lucide="menu"></i></button>
+
+        <div class="advisor-header">
+          <div>
+            <p class="eyebrow">AI FARM ADVISOR</p>
+            <h1>Soil Advisor</h1>
+            <p class="welcome-subtitle">Ask about soil, crops, livestock or something you see on the farm.</p>
+          </div>
+          <div class="date-stamp"><i data-lucide="calendar-days"></i><span id="todayDate">—</span></div>
+        </div>
+
+        <section class="advisor-card chat-card" aria-labelledby="chatHeading">
+          <header class="chat-header">
+            <div class="chat-title">
+              <span class="round-icon green-icon" aria-hidden="true"><i data-lucide="sprout"></i></span>
+              <div>
+                <h2 id="chatHeading">New conversation</h2>
+                <small id="chatMeta">Ask a question to start</small>
+              </div>
+            </div>
+            <button class="btn btn-primary" id="newChatButton" type="button"><i data-lucide="plus"></i><span>New chat</span></button>
+          </header>
+
+          <div class="safety-note">
+            <i data-lucide="shield-check"></i>
+            <p>Guidance is a practical aid, not a replacement for an extension officer, veterinarian or other qualified professional.</p>
+          </div>
+
+          <div class="urgent-callout" id="urgentCallout" role="alert" hidden>
+            <i data-lucide="triangle-alert"></i>
+            <div>
+              <strong>This may be urgent</strong>
+              <p id="urgentText"></p>
+            </div>
+          </div>
+
+          <div class="message-log" id="messageLog" role="log" aria-live="polite" aria-relevant="additions"></div>
+
+          <div class="composer">
+            <div class="attachment-chip" id="attachmentChip" hidden>
+              <img id="attachmentThumb" alt="">
+              <div>
+                <strong id="attachmentName"></strong>
+                <small id="attachmentState"></small>
+              </div>
+              <button class="icon-btn" id="removeAttachment" type="button" aria-label="Remove photo"><i data-lucide="x"></i></button>
+            </div>
+
+            <div class="composer-row">
+              <button class="attach-btn" id="attachButton" type="button" aria-label="Attach a photo"><i data-lucide="image-plus"></i></button>
+              <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden>
+              <label class="sr-only" for="questionInput">Your question</label>
+              <textarea id="questionInput" rows="1" maxlength="2000" placeholder="Describe what you see or ask a question…"></textarea>
+              <button class="btn btn-primary send-btn" id="sendButton" type="button" aria-label="Send question" disabled><i data-lucide="send"></i></button>
+            </div>
+
+            <div class="composer-meta">
+              <span id="draftStatus"></span>
+              <span id="charCount">0 / 2000</span>
+            </div>
+          </div>
+        </section>
+
+        <p class="demo-note" id="advisorStatus" role="status">Ready.</p>
+      </main>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#104632">
+  <title>FarmHub | Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dashboard.css">
+  <link rel="stylesheet" href="marketplace.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="marketplace.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html" aria-label="FarmHub home">
+        <span class="brand-mark"><i data-lucide="sprout"></i></span>
+        <span>Farm<span class="brand-gold">Hub</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link" href="dashboard.html"><i data-lucide="house"></i><span>Dashboard</span></a>
+        <a class="nav-link active" href="marketplace.html"><i data-lucide="shopping-cart"></i><span>Marketplace</span></a>
+        <a class="nav-link" href="weather.html"><i data-lucide="cloud-sun"></i><span>Weather</span></a>
+        <a class="nav-link" href="ai-advisor.html"><i data-lucide="sprout"></i><span>Soil Advisor</span></a>
+        <a class="nav-link" href="community.html"><i data-lucide="users"></i><span>Community</span></a>
+        <a class="nav-link" href="profile.html"><i data-lucide="user-round"></i><span>Profile</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="offline-indicator"><span class="offline-icon"><i data-lucide="wifi-off"></i></span><div><strong id="connectionTitle">Connection status</strong><small id="connectionText">Checking connection…</small></div></div>
+        <div class="field-art" aria-hidden="true"></div>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <main class="content market-content">
+        <button class="mobile-menu content-mobile-menu" id="mobileMenu" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">MARKETPLACE</p>
+            <h1>Buy and sell farm goods</h1>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="loc-pill" id="locPill"><i data-lucide="map-pin"></i><span id="locLabel">Set my location</span></button>
+            <button type="button" class="btn btn-primary" id="postBtn"><i data-lucide="plus"></i>Post listing</button>
+          </div>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Marketplace sections">
+          <button type="button" class="tab" role="tab" data-tab="browse" aria-selected="true">Browse</button>
+          <button type="button" class="tab" role="tab" data-tab="stores" aria-selected="false">Nearby stores</button>
+          <button type="button" class="tab" role="tab" data-tab="mine" aria-selected="false">My listings <span class="count" id="mineCount">0</span></button>
+        </div>
+
+        <p class="api-note" id="apiNote" hidden><i data-lucide="cloud-off"></i><span>Listings from other farmers will appear once you are connected. Anything you post now is saved on this device and sent automatically later.</span></p>
+
+        <!-- BROWSE -->
+        <section id="tab-browse" class="tab-panel">
+          <div class="filters">
+            <label class="search"><i data-lucide="search"></i><input type="search" id="q" placeholder="Search maize, tractor, seed…" aria-label="Search listings"></label>
+            <div class="segmented" id="typeSeg" role="group" aria-label="Listing type">
+              <button type="button" data-type="all" aria-pressed="true">All</button>
+              <button type="button" data-type="sell" aria-pressed="false">For sale</button>
+              <button type="button" data-type="buy" aria-pressed="false">Wanted</button>
+            </div>
+            <select id="cat" aria-label="Category"></select>
+            <select id="sort" aria-label="Sort">
+              <option value="near">Nearest first</option>
+              <option value="new">Newest first</option>
+              <option value="low">Price: low to high</option>
+            </select>
+          </div>
+          <p class="store-hint" id="storeHint" hidden></p>
+          <div class="grid" id="listings"></div>
+        </section>
+
+        <!-- STORES -->
+        <section id="tab-stores" class="tab-panel" hidden>
+          <h2 class="sub-title">Find a store near you</h2>
+          <form class="store-search" id="storeSearch" role="search">
+            <label class="search"><i data-lucide="search"></i><input type="search" id="storeQ" placeholder="What do you need? e.g. fertiliser, fencing, chicken feed" aria-label="What do you need?"></label>
+            <button type="submit" class="btn btn-primary"><i data-lucide="map-pin"></i>Search nearby</button>
+          </form>
+          <div class="store-tiles" id="storeTiles"></div>
+          <div class="sub-row">
+            <h2 class="sub-title">Stores added by farmers</h2>
+            <button type="button" class="btn btn-ghost btn-sm" id="addStoreBtn"><i data-lucide="plus"></i>Add a store</button>
+          </div>
+          <div class="store-list" id="storeList"></div>
+        </section>
+
+        <!-- MINE -->
+        <section id="tab-mine" class="tab-panel" hidden>
+          <div class="grid" id="myListings"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Post listing -->
+  <dialog id="postDialog" aria-labelledby="postTitle">
+    <form method="dialog" id="postForm" novalidate>
+      <div class="dlg-head"><h2 id="postTitle">Post a listing</h2><button type="button" class="icon-x" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+      <div class="segmented wide" id="postType" role="group" aria-label="Listing type">
+        <button type="button" data-type="sell" aria-pressed="true">I am selling</button>
+        <button type="button" data-type="buy" aria-pressed="false">I want to buy</button>
+      </div>
+      <div class="form-grid">
+        <label class="field full"><span>Title</span><input type="text" name="title" maxlength="70" required placeholder="e.g. White maize, 20 bags"></label>
+        <label class="field"><span>Category</span><select name="category" required></select></label>
+        <label class="field"><span>Quantity</span><input type="text" name="qty" maxlength="30" placeholder="e.g. 20 bags"></label>
+        <label class="field"><span>Price (R)</span><input type="number" name="price" min="0" step="0.01" inputmode="decimal"></label>
+        <label class="field"><span>Per</span>
+          <select name="unit"><option>each</option><option>kg</option><option>ton</option><option>bag</option><option>litre</option><option>crate</option><option>hectare</option><option>day</option></select>
+        </label>
+        <label class="field"><span>Town</span><input type="text" name="town" required></label>
+        <label class="field"><span>Phone / WhatsApp</span><input type="tel" name="phone" inputmode="tel" required></label>
+        <label class="field full"><span>Details (optional)</span><textarea name="desc" rows="3" maxlength="300"></textarea></label>
+      </div>
+      <p class="form-error" id="postError" role="alert"></p>
+      <div class="dlg-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Post listing</button></div>
+    </form>
+  </dialog>
+
+  <!-- Add store -->
+  <dialog id="storeDialog" aria-labelledby="storeTitle">
+    <form method="dialog" id="storeForm" novalidate>
+      <div class="dlg-head"><h2 id="storeTitle">Add a store</h2><button type="button" class="icon-x" data-close aria-label="Close"><i data-lucide="x"></i></button></div>
+      <div class="form-grid">
+        <label class="field full"><span>Store name</span><input type="text" name="name" maxlength="60" required></label>
+        <label class="field"><span>What they sell</span><select name="kind" required></select></label>
+        <label class="field"><span>Town</span><input type="text" name="town" required></label>
+        <label class="field"><span>Phone</span><input type="tel" name="phone" inputmode="tel"></label>
+        <label class="field"><span>Opening hours</span><input type="text" name="hours" maxlength="40" placeholder="e.g. Mon–Fri 7:30–17:00"></label>
+      </div>
+      <p class="hint">The store is placed at your current location, so add it while you are there.</p>
+      <p class="form-error" id="storeError" role="alert"></p>
+      <div class="dlg-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button type="submit" class="btn btn-primary">Add store</button></div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
